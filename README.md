@@ -43,11 +43,7 @@ If the script reports missing system libraries, install them using the appropria
 
 ## Usage
 
-Launch Shurl from your application menu, or run directly from the terminal:
-
-```bash
-shurl-gui
-```
+Launch Shurl from your application menu after running the install script.
 
 ## Features
 
