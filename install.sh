@@ -64,6 +64,51 @@ if ! pkg-config --exists webkit2gtk-4.1 2>/dev/null; then
     warn "  sudo apt install libwebkit2gtk-4.1-dev   (Debian/Ubuntu)"
 fi
 
+# ─── System dependency checks ─────────────────────────────────────
+
+info "Checking system dependencies..."
+
+check_system_dep() {
+    local lib=$1
+    local arch_pkg=$2
+    local debian_pkg=$3
+    local fedora_pkg=$4
+
+    if pkg-config --exists "$lib" 2>/dev/null; then
+        info "$lib found."
+    else
+        echo ""
+        error "Missing system dependency: $lib
+        
+  Arch/Manjaro/CachyOS:
+    sudo pacman -S $arch_pkg
+
+  Debian/Ubuntu:
+    sudo apt-get install $debian_pkg
+
+  Fedora:
+    sudo dnf install $fedora_pkg
+    
+  Please install the appropriate package and re-run the install script."
+    fi
+}
+
+check_system_dep "webkit2gtk-4.1" \
+    "webkit2gtk-4.1" \
+    "libwebkit2gtk-4.1-dev" \
+    "webkit2gtk4.1-devel"
+
+check_system_dep "gtk+-3.0" \
+    "gtk3" \
+    "libgtk-3-dev" \
+    "gtk3-devel"
+
+check_system_dep "librsvg-2.0" \
+    "librsvg" \
+    "librsvg2-dev" \
+    "librsvg2-devel"
+
+
 # ─── File checks ──────────────────────────────────────────────────
 
 info "Checking required files..."

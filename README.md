@@ -9,13 +9,14 @@ Built as part of a learning project to explore Rust, Tauri, and desktop applicat
 - [Rust](https://rustup.rs) (installed via `rustup`, minimum version 1.77.2)
 - [Node.js](https://nodejs.org) (minimum version 18.0.0)
 - [Tauri CLI](https://tauri.app) (installed automatically by the install script if missing)
-- `webkit2gtk-4.1` (required for the Tauri webview on Linux)
 
-On Arch Linux:
+The following system libraries are also required. The install script will check for these and tell you exactly what to install if anything is missing:
 
-```bash
-sudo pacman -S webkit2gtk-4.1 base-devel curl wget openssl gtk3 libappindicator-gtk3 librsvg
-```
+| Library          | Arch/Manjaro/CachyOS              | Debian/Ubuntu                    | Fedora                        |
+|------------------|-----------------------------------|----------------------------------|-------------------------------|
+| `webkit2gtk-4.1` | `webkit2gtk-4.1`                  | `libwebkit2gtk-4.1-dev`          | `webkit2gtk4.1-devel`         |
+| `gtk+-3.0`       | `gtk3`                            | `libgtk-3-dev`                   | `gtk3-devel`                  |
+| `librsvg-2.0`    | `librsvg`                         | `librsvg2-dev`                   | `librsvg2-devel`              |
 
 ## Installation
 
@@ -30,12 +31,15 @@ chmod +x install.sh
 
 The install script will:
 
-- Verify all dependencies and minimum versions are met
+- Verify Rust, Node.js and Tauri CLI meet minimum version requirements
+- Check all required system libraries are present and tell you how to install any that are missing
 - Check all required project files are present
 - Build a release binary
 - Install the binary to `~/.local/bin/`
 - Install the application icon
 - Create a desktop entry so Shurl appears in your application menu
+
+If the script reports missing system libraries, install them using the appropriate command for your distro from the table above, then re-run the script.
 
 ## Usage
 
@@ -55,9 +59,9 @@ Paste any valid `http` or `https` URL into the input box and click **Shorten** (
 
 Choose between two shortening services:
 
-| Provider  | Service                        |
-|-----------|--------------------------------|
-| `is.gd`   | Default, no account required   |
+| Provider  | Service                          |
+|-----------|----------------------------------|
+| `is.gd`   | Default, no account required     |
 | `TinyURL` | Alternative, no account required |
 
 ### Strip Tracking (`Strip tracking`)
@@ -120,12 +124,12 @@ shurl-gui/
 
 ## Dependencies
 
-| Crate          | Purpose                              |
-|----------------|--------------------------------------|
-| `tauri`        | Desktop application framework        |
-| `shurl`        | Core URL shortening logic (library)  |
-| `serde`        | Serialization / deserialization      |
-| `tauri-plugin-log` | Logging support                  |
+| Crate              | Purpose                             |
+|--------------------|-------------------------------------|
+| `tauri`            | Desktop application framework       |
+| `shurl`            | Core URL shortening logic (library) |
+| `serde`            | Serialization / deserialization     |
+| `tauri-plugin-log` | Logging support                     |
 
 ## Related
 
