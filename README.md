@@ -97,10 +97,10 @@ A manual **Copy** button is also available in the result area regardless of this
 
 ## Wayland
 
-If you are running a Wayland compositor and the application fails to launch, the desktop entry created by the install script already includes the required fix. If launching manually from the terminal, prefix the command with:
+If you are running a Wayland compositor and the application fails to launch, the desktop entry created by the install script already includes the required fix.
 
 ```bash
-WEBKIT_DISABLE_COMPOSITING_MODE=1 shurl-gui
+WEBKIT_DISABLE_COMPOSITING_MODE=1
 ```
 
 ## Project Structure
