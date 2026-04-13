@@ -10,11 +10,29 @@
             padding: 0;
             box-sizing: border-box;
         }
+        
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2a2a2a;
+            --border: #3a3a3a;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent: #e06c4a;
+        }
+        
+        .light {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: #ffffff;
+            --border: #ddd;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666;
+            --accent: #e06c4a;
+        }
 
         body {
             font-family: system-ui, sans-serif;
-            background: #1a1a1a;
-            color: #e0e0e0;
+            background: var(--bg-primary);
+            color: var(--text-primary);
             height: 100vh;
             display: flex;
             flex-direction: column;
@@ -24,6 +42,13 @@
             gap: 1rem;
         }
 
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
         h1 {
             font-size: 1.8rem;
             font-weight: 700;
@@ -31,23 +56,71 @@
         }
 
         h1 span {
-            color: #e06c4a;
+            color: var(--accent);
+        }
+
+        #theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        #theme-toggle input {
+            position: relative;
+            width: 36px;
+            height: 20px;
+            appearance: none;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #theme-toggle input::before {
+            content: "";
+            position: absolute;
+            height: 12px;
+            width: 12px;
+            top: 3px;
+            left: 3px;
+            background: var(--text-secondary);
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        #theme-toggle input:checked {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        #theme-toggle input:checked::before {
+            transform: translateX(16px);
+            background: white;
         }
 
         input[type="url"] {
             width: 100%;
             padding: 0.75rem 1rem;
-            background: #2a2a2a;
-            border: 1px solid #3a3a3a;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
             border-radius: 6px;
-            color: #e0e0e0;
+            color: var(--text-primary);
             font-size: 0.95rem;
             outline: none;
             transition: border-color 0.2s;
         }
 
+        input[type="url"]::placeholder {
+            color: var(--text-secondary);
+        }
+
         input[type="url"]:focus {
-            border-color: #e06c4a;
+            border-color: var(--accent);
         }
 
         .options {
@@ -61,13 +134,38 @@
             align-items: center;
             gap: 0.4rem;
             font-size: 0.9rem;
-            color: #a0a0a0;
+            color: var(--text-secondary);
             cursor: pointer;
             user-select: none;
         }
 
         label input[type="checkbox"] {
-            accent-color: #e06c4a;
+            position: relative;
+            width: 18px;
+            height: 18px;
+            appearance: none;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        label input[type="checkbox"]:checked {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        label input[type="checkbox"]:checked::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 5px;
+            height: 9px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: translate(-50%, -60%) rotate(45deg);
         }
 
         .providers {
@@ -79,24 +177,24 @@
         .provider-btn {
             flex: 1;
             padding: 0.5rem;
-            background: #2a2a2a;
-            border: 1px solid #3a3a3a;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
             border-radius: 6px;
-            color: #a0a0a0;
+            color: var(--text-secondary);
             font-size: 0.85rem;
             cursor: pointer;
             transition: all 0.2s;
         }
 
         .provider-btn.active {
-            border-color: #e06c4a;
-            color: #e06c4a;
+            border-color: var(--accent);
+            color: var(--accent);
         }
 
         button#shorten {
             width: 100%;
             padding: 0.75rem;
-            background: #e06c4a;
+            background: var(--accent);
             border: none;
             border-radius: 6px;
             color: white;
@@ -107,20 +205,20 @@
         }
 
         button#shorten:hover {
-            background: #c85a38;
+            filter: brightness(0.9);
         }
 
         button#shorten:disabled {
-            background: #3a3a3a;
-            color: #666;
+            background: var(--border);
+            color: var(--text-secondary);
             cursor: not-allowed;
         }
 
         #result {
             width: 100%;
             padding: 0.75rem 1rem;
-            background: #2a2a2a;
-            border: 1px solid #3a3a3a;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
             border-radius: 6px;
             font-size: 0.9rem;
             min-height: 2.8rem;
@@ -131,25 +229,25 @@
         }
 
         #result-text {
-            color: #a0a0a0;
+            color: var(--text-secondary);
             font-style: italic;
         }
 
         #result-text.success {
-            color: #e0e0e0;
+            color: var(--text-primary);
             font-style: normal;
         }
 
         #result-text.error {
-            color: #e06c4a;
+            color: var(--accent);
             font-style: normal;
         }
 
         #copy-btn {
             background: none;
-            border: 1px solid #3a3a3a;
+            border: 1px solid var(--border);
             border-radius: 4px;
-            color: #a0a0a0;
+            color: var(--text-secondary);
             padding: 0.2rem 0.5rem;
             font-size: 0.8rem;
             cursor: pointer;
@@ -158,13 +256,20 @@
         }
 
         #copy-btn:hover {
-            border-color: #e06c4a;
-            color: #e06c4a;
+            border-color: var(--accent);
+            color: var(--accent);
         }
     </style>
 </head>
 <body>
-    <h1>Sh<span>url</span></h1>
+    <div class="header">
+        <h1>Sh<span>url</span></h1>
+        <label id="theme-toggle">
+            <span>Dark</span>
+            <input type="checkbox" id="theme-checkbox" />
+            <span>Light</span>
+        </label>
+    </div>
 
     <input type="url" id="url-input" placeholder="https://example.com" />
 
@@ -207,6 +312,21 @@
             const embedToggle = document.getElementById('embed-toggle');
             const copyToggle = document.getElementById('copy-toggle');
             const providerBtns = document.querySelectorAll('.provider-btn');
+            const themeCheckbox = document.getElementById('theme-checkbox');
+    
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light');
+                themeCheckbox.checked = true;
+            } else if (!savedTheme && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                document.body.classList.add('light');
+                themeCheckbox.checked = true;
+            }
+    
+            themeCheckbox.addEventListener('change', () => {
+                document.body.classList.toggle('light', themeCheckbox.checked);
+                localStorage.setItem('theme', themeCheckbox.checked ? 'light' : 'dark');
+            });
     
             let selectedProvider = 'isgd';
             let currentResult = '';
